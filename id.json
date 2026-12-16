@@ -2,7 +2,7 @@
   "iframes": [
     {
       "id": "hindi",
-      "name": "Star Sports Hindi",
+      "name": "Star Sports 2 Hindi",
       "type": "iframe",
       "iframeSrc": "https://allrounder3-0.pages.dev/cricket/sony-3",
       "hit": "https://hit-counter-theta.vercel.app/api/hit?key=hindi",
@@ -11,7 +11,7 @@
     
     {
       "id": "ramayana",
-      "name": "Star Sports Hindi",
+      "name": "Ramayana",
       "type": "iframe",
       "iframeSrc": "https://allrounder3-0.pages.dev/mirzapur",
       "hit": "https://hit-counter-theta.vercel.app/api/hit?key=hindi",
@@ -20,7 +20,7 @@
     
     {
       "id": "ilt-1",
-      "name": "Star Sports Hindi",
+      "name": "FanCode",
       "type": "iframe",
       "iframeSrc": "https://allrounder2-0.pages.dev/cricket/unite1",
       "hit": "https://hit-counter-theta.vercel.app/api/hit?key=hindi",
@@ -28,7 +28,7 @@
     },
     {
       "id": "sony-liv",
-      "name": "Star Sports Hindi",
+      "name": "Sony Liv",
       "type": "iframe",
       "iframeSrc": "https://allrounder2-0.pages.dev/sony-2",
       "hit": "https://hit-counter-theta.vercel.app/api/hit?key=hindi",
@@ -52,7 +52,7 @@
     },
     {
       "id": "hindi-2",
-      "name": "Star Sports Hindi",
+      "name": "Star Sports 1 Hindi",
       "type": "iframe",
       "iframeSrc": "https://allrounder3-0.pages.dev/sports/player?id=h1hd",
       "hit": "https://hit-counter-theta.vercel.app/api/hit?key=hindi",
@@ -60,7 +60,7 @@
     },
     {
       "id": "eng-2",
-      "name": "Star Sports Hindi",
+      "name": "Star Sports",
       "type": "iframe",
       "iframeSrc": "https://allrounder3-0.pages.dev/sports/player?id=e1hd",
       "hit": "https://hit-counter-theta.vercel.app/api/hit?key=hindi",
