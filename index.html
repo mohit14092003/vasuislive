@@ -113,13 +113,6 @@ header.top{
 }
 .thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
 .card:hover .thumb img{transform:scale(1.06)}
-.play{
-  position:absolute;width:52px;height:52px;border-radius:50%;
-  background:rgba(255,255,255,.94);display:flex;align-items:center;justify-content:center;
-  box-shadow:0 8px 20px rgba(0,0,0,.22);transition:transform .2s;
-}
-.card:hover .play{transform:scale(1.12)}
-.play::after{content:"";border-left:15px solid var(--accent);border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
 .info{padding:15px 17px 17px}
 .name{font-size:16px;font-weight:600;margin:0 0 10px;line-height:1.35;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -209,7 +202,7 @@ body.player-mode #home{display:none!important}
 /* ============ CONFIG ============ */
 // Where your JSON lives. Use "id.json" if it sits next to this file,
 // or a full URL such as "https://yourdomain.com/id.json".
-const DATA_URL = 'https://allrounder2-0.pages.dev/id.json';
+const DATA_URL = 'id.json';
 
 // Telegram popup on page load. Set to false to turn it off.
 const SHOW_TELEGRAM_PROMPT = true;
@@ -300,9 +293,6 @@ window.addEventListener('DOMContentLoaded', () => {
           };
           thumb.appendChild(img);
         }
-        const play = document.createElement('div');
-        play.className = 'play';
-        thumb.appendChild(play);
 
         const info = document.createElement('div');
         info.className = 'info';
