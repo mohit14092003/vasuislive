@@ -5,6 +5,7 @@
       "name": "Star Sports 2 Hindi",
       "type": "iframe",
       "iframeSrc": "https://allrounder3-0.pages.dev/cricket/sony-3",
+      "thumbnail": "./StarSportsHindi2.png",
       "hit": "https://hit-counter-theta.vercel.app/api/hit?key=hindi",
       "get": "https://hit-counter-theta.vercel.app/api/get?key=hindi"
     },
@@ -38,6 +39,7 @@
       "id": "ilt-2",
       "name": "Star Sports Hindi",
       "type": "iframe",
+      "thumbnail": "./StarSportsHindi1.png",
       "iframeSrc": "https://allrounder2-0.pages.dev/cricket/zest",
       "hit": "https://hit-counter-theta.vercel.app/api/hit?key=hindi",
       "get": "https://hit-counter-theta.vercel.app/api/get?key=hindi"
@@ -62,6 +64,7 @@
       "id": "eng-2",
       "name": "Star Sports",
       "type": "iframe",
+      "thumbnail": "./StarSports.png",
       "iframeSrc": "https://allrounder3-0.pages.dev/sports/player?id=e1hd",
       "hit": "https://hit-counter-theta.vercel.app/api/hit?key=hindi",
       "get": "https://hit-counter-theta.vercel.app/api/get?key=hindi"
