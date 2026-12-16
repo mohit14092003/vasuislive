@@ -31,6 +31,7 @@
       "id": "sony-liv",
       "name": "Sony Liv",
       "type": "iframe",
+      "thumbnail": "./SonyLIV.png",
       "iframeSrc": "https://allrounder2-0.pages.dev/sony-2",
       "hit": "https://hit-counter-theta.vercel.app/api/hit?key=hindi",
       "get": "https://hit-counter-theta.vercel.app/api/get?key=hindi"
