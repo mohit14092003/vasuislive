@@ -2,147 +2,347 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Vasu Is Live</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CricLive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-SMZXC121E6"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-
   gtag('config', 'G-SMZXC121E6');
 </script>
 <style>
-html,body{
-margin:0;
-padding:0;
-background:#000;
-overflow:hidden;
-width:100%;
-height:100%;
+:root{
+  --bg:#f6f8fc;
+  --surface:#ffffff;
+  --text:#1b2236;
+  --muted:#6b7590;
+  --border:#e5e9f2;
+  --accent:#ff3d54;
+  --accent2:#ff8a3d;
+  --blue:#2b7de9;
+  --blue2:#1a5fd1;
+  --shadow:0 2px 6px rgba(27,34,54,.05),0 10px 30px rgba(27,34,54,.07);
+  --shadow-hover:0 4px 10px rgba(27,34,54,.06),0 18px 40px rgba(255,61,84,.18);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;min-height:100%}
+body{
+  font-family:'Poppins',Arial,Helvetica,sans-serif;color:var(--text);
+  background:
+    radial-gradient(900px 420px at 85% -80px,rgba(255,138,61,.18),transparent 60%),
+    radial-gradient(800px 400px at -10% -60px,rgba(43,125,233,.16),transparent 60%),
+    var(--bg);
+  background-attachment:fixed;
 }
 
-#main-iframe{
-width:100%;
-height:100%;
-border:none;
-display:block;
-position:absolute;
-top:0;
-left:0;
-}
-
+/* ---------- Telegram button ---------- */
 .telegram-btn{
-position:absolute;
-top:15px;
-left:15px;
-z-index:9999;
-display:flex;
-align-items:center;
-gap:12px;
-background:linear-gradient(135deg,#1e88e5,#1565c0);
-padding:10px 16px;
-border-radius:14px;
-text-decoration:none;
-color:#fff;
-font-size:16px;
-font-weight:600;
-font-family:Arial,sans-serif;
-box-shadow:0 6px 18px rgba(0,0,0,0.5);
+  display:inline-flex;align-items:center;gap:10px;
+  background:linear-gradient(135deg,var(--blue),var(--blue2));
+  padding:8px 16px 8px 9px;border-radius:999px;text-decoration:none;color:#fff;
+  font-size:15px;font-weight:600;box-shadow:0 6px 16px rgba(43,125,233,.35);
+  transition:transform .15s,box-shadow .15s;
 }
-
+.telegram-btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(43,125,233,.45)}
 .telegram-icon{
-width:34px;
-height:34px;
-background:rgba(255,255,255,0.15);
-border-radius:50%;
-display:flex;
-align-items:center;
-justify-content:center;
-border:2px solid #fff;
+  width:32px;height:32px;background:rgba(255,255,255,.2);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;flex:none;
 }
+.telegram-icon svg{width:17px;height:17px;fill:#fff}
 
-.telegram-icon svg{
-width:18px;
-height:18px;
-fill:#fff;
+/* ---------- Home ---------- */
+#home{display:none}
+header.top{
+  position:sticky;top:0;z-index:10;background:rgba(255,255,255,.82);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
 }
+.top-inner{
+  max-width:1200px;margin:0 auto;padding:12px 18px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+}
+.logo{display:flex;align-items:center;gap:10px;font-size:26px;font-weight:800;letter-spacing:-.5px}
+.logo-mark{
+  width:36px;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 6px 14px rgba(255,61,84,.35);
+}
+.logo-mark::after{content:"";border-left:12px solid #fff;border-top:7.5px solid transparent;border-bottom:7.5px solid transparent;margin-left:3px}
+.logo b{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
 
+.hero{max-width:1200px;margin:0 auto;padding:44px 18px 8px;text-align:center}
+.pill{
+  display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--border);
+  padding:6px 14px;border-radius:999px;font-size:13px;font-weight:600;color:var(--muted);box-shadow:var(--shadow);
+}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(255,61,84,.18);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(255,61,84,0)}}
+.hero h1{font-size:clamp(30px,6vw,50px);line-height:1.1;margin:18px 0 12px;font-weight:800;letter-spacing:-1px}
+.hero h1 span{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:0 auto;max-width:520px;color:var(--muted);font-size:16px;line-height:1.6}
+
+.wrap{max-width:1200px;margin:0 auto;padding:26px 18px 70px}
+.search-box{position:relative;max-width:560px;margin:0 auto}
+.search-box svg{position:absolute;left:18px;top:50%;transform:translateY(-50%);width:20px;height:20px;stroke:var(--muted);fill:none;stroke-width:2;stroke-linecap:round}
+.search{
+  width:100%;padding:15px 18px 15px 50px;border-radius:999px;border:1.5px solid var(--border);
+  background:#fff;color:var(--text);font:500 16px 'Poppins',sans-serif;outline:none;box-shadow:var(--shadow);
+  transition:border-color .15s,box-shadow .15s;
+}
+.search::placeholder{color:#a3abc0}
+.search:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(255,61,84,.12),var(--shadow)}
+.count{color:var(--muted);font-size:14px;font-weight:500;margin:26px 4px 14px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px}
+.card{
+  display:block;text-decoration:none;color:var(--text);background:var(--surface);
+  border:1px solid var(--border);border-radius:20px;overflow:hidden;box-shadow:var(--shadow);
+  transition:transform .2s ease,box-shadow .2s ease;
+  animation:rise .5s ease both;
+}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow-hover)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.thumb{
+  aspect-ratio:16/9;position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#ffd9de,#ffe9d6 55%,#dbe9ff);
+  display:flex;align-items:center;justify-content:center;
+}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
+.card:hover .thumb img{transform:scale(1.06)}
+.play{
+  position:absolute;width:52px;height:52px;border-radius:50%;
+  background:rgba(255,255,255,.94);display:flex;align-items:center;justify-content:center;
+  box-shadow:0 8px 20px rgba(0,0,0,.22);transition:transform .2s;
+}
+.card:hover .play{transform:scale(1.12)}
+.play::after{content:"";border-left:15px solid var(--accent);border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
+.info{padding:15px 17px 17px}
+.name{font-size:16px;font-weight:600;margin:0 0 10px;line-height:1.35;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.meta{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--muted);font-weight:500}
+.tag{background:#fff1f2;color:var(--accent);padding:4px 10px;border-radius:999px;font-weight:600;text-transform:uppercase;letter-spacing:.4px;font-size:11px}
+.views{display:none}
+.empty{color:var(--muted);text-align:center;padding:70px 0;grid-column:1/-1;font-size:16px}
+
+footer{text-align:center;color:var(--muted);font-size:13px;padding:0 18px 36px}
+footer b{color:var(--text)}
+
+/* ---------- Player ---------- */
+#player{display:none}
+#main-iframe{width:100%;height:100%;border:none;display:block;position:absolute;top:0;left:0;background:#fff}
+#player .telegram-btn{position:absolute;top:14px;left:14px;z-index:9999}
+.home-btn{
+  position:absolute;top:14px;right:14px;z-index:9999;background:#fff;color:var(--text);
+  text-decoration:none;padding:11px 16px;border-radius:999px;font-weight:600;font-size:14px;
+  border:1px solid var(--border);box-shadow:0 6px 16px rgba(27,34,54,.18);transition:transform .15s;
+}
+.home-btn:hover{transform:translateY(-2px)}
 .error-msg{
-color:white;
-text-align:center;
-font-family:sans-serif;
-margin-top:20px;
-position:absolute;
-width:100%;
-top:50%;
-transform:translateY(-50%);
+  color:var(--text);text-align:center;position:absolute;width:100%;
+  top:50%;transform:translateY(-50%);margin:0;font-size:22px;font-weight:600;
+}
+body.player-mode{overflow:hidden;height:100%}
+body.player-mode #player{display:block}
+body.player-mode #home{display:none!important}
+
+@media(max-width:560px){
+  .logo{font-size:22px}
+  .logo-mark{width:32px;height:32px}
+  .telegram-btn{font-size:13px;padding:6px 13px 6px 7px}
+  .telegram-icon{width:28px;height:28px}
+  .hero{padding-top:30px}
+  .grid{gap:16px}
 }
 </style>
 </head>
-
 <body>
 
-<a href="https://t.me/+oOxyqM3RdkdlN2U1" target="_blank" class="telegram-btn">
+<!-- ================= HOME ================= -->
+<div id="home">
+  <header class="top">
+    <div class="top-inner">
+      <div class="logo"><div class="logo-mark"></div><div>Cric<b>Live</b></div></div>
+      <a href="https://t.me/+oOxyqM3RdkdlN2U1" target="_blank" rel="noopener" class="telegram-btn">
+        <div class="telegram-icon">
+          <svg viewBox="0 0 24 24"><path d="M9.993 15.674l-.398 5.604c.57 0 .817-.245 1.113-.54l2.67-2.557 5.53 4.047c1.014.558 1.734.264 1.987-.939l3.6-16.86.001-.001c.3-1.4-.506-1.95-1.496-1.58L1.27 9.64c-1.37.53-1.35 1.29-.233 1.64l5.68 1.77L19.29 5.73c.59-.39 1.13-.175.69.215"/></svg>
+        </div>
+        <span>Join @VasuIsLive</span>
+      </a>
+    </div>
+  </header>
 
-<div class="telegram-icon">
-<svg viewBox="0 0 24 24">
-<path d="M9.993 15.674l-.398 5.604c.57 0 .817-.245 1.113-.54l2.67-2.557 5.53 4.047c1.014.558 1.734.264 1.987-.939l3.6-16.86.001-.001c.3-1.4-.506-1.95-1.496-1.58L1.27 9.64c-1.37.53-1.35 1.29-.233 1.64l5.68 1.77L19.29 5.73c.59-.39 1.13-.175.69.215"/>
-</svg>
+  <section class="hero">
+    <span class="pill"><i></i> Fresh videos from VasuIsLive</span>
+    <h1>Watch the best of <span>Cricket</span>,<br>all in one place</h1>
+    <p>Pick any video below and start watching instantly. New uploads are added all the time.</p>
+  </section>
+
+  <main class="wrap">
+    <div class="search-box">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="search" class="search" type="search" placeholder="Search videos..." autocomplete="off">
+    </div>
+    <div id="count" class="count"></div>
+    <div id="grid" class="grid"></div>
+  </main>
+
+  <footer>Made with love by <b>VasuIsLive</b></footer>
 </div>
 
-<span>Join us at Telegram</span>
+<!-- ================= PLAYER ================= -->
+<div id="player">
+  <a href="https://t.me/+oOxyqM3RdkdlN2U1" target="_blank" rel="noopener" class="telegram-btn">
+    <div class="telegram-icon">
+      <svg viewBox="0 0 24 24"><path d="M9.993 15.674l-.398 5.604c.57 0 .817-.245 1.113-.54l2.67-2.557 5.53 4.047c1.014.558 1.734.264 1.987-.939l3.6-16.86.001-.001c.3-1.4-.506-1.95-1.496-1.58L1.27 9.64c-1.37.53-1.35 1.29-.233 1.64l5.68 1.77L19.29 5.73c.59-.39 1.13-.175.69.215"/></svg>
+    </div>
+    <span>Join @VasuIsLive</span>
+  </a>
+  <a href="./" class="home-btn">&larr; All videos</a>
+  <iframe id="main-iframe" allowfullscreen allow="encrypted-media; fullscreen; autoplay"></iframe>
+</div>
 
-</a>
-
-<iframe id="main-iframe" allowfullscreen allow="encrypted-media; fullscreen; autoplay"></iframe>
 <script>
-window.addEventListener('DOMContentLoaded',()=>{
+/* ============ CONFIG ============ */
+// Where your JSON lives. Use "id.json" if it sits next to this file,
+// or a full URL such as "https://yourdomain.com/id.json".
+const DATA_URL = 'https://allrounder2-0.pages.dev/id.json';
 
-const join = confirm("Join Our Telegram Channel");
+// Telegram popup on page load. Set to false to turn it off.
+const SHOW_TELEGRAM_PROMPT = true;
+const TELEGRAM_URL = 'https://t.me/+oOxyqM3RdkdlN2U1';
+/* ================================ */
 
-if(join){
-location.href = "https://t.me/+oOxyqM3RdkdlN2U1";
-}
+window.addEventListener('DOMContentLoaded', () => {
 
-const urlParams=new URLSearchParams(window.location.search);
-const id=urlParams.get('id');
-const iframe=document.getElementById('main-iframe');
+  if (SHOW_TELEGRAM_PROMPT) {
+    const join = confirm("Join Our Telegram Channel");
+    if (join) { location.href = TELEGRAM_URL; return; }
+  }
 
-if(id){
-fetch('https://allrounder2-0.pages.dev/id.json')
-.then(res=>res.json())
-.then(data=>{
-const targetData=data.iframes.find(item=>item.id===id);
-if(targetData && targetData.iframeSrc){
-iframe.src=targetData.iframeSrc;
+  const id = new URLSearchParams(window.location.search).get('id');
+  fetch(DATA_URL)
+    .then(res => res.json())
+    .then(data => {
+      const items = Array.isArray(data.iframes) ? data.iframes : [];
+      if (id) showPlayer(items, id);
+      else showHome(items);
+    })
+    .catch(() => showError('Error loading data'));
 
-if(targetData.hit){
-fetch(targetData.hit).catch(()=>{});
-}
+  /* ---------- Player ---------- */
+  function showPlayer(items, id) {
+    document.body.classList.add('player-mode');
+    const iframe = document.getElementById('main-iframe');
+    const target = items.find(item => item.id === id);
+    if (target && target.iframeSrc) {
+      document.title = (target.name ? target.name + ' - ' : '') + 'CricLive';
+      iframe.src = target.iframeSrc;
+      if (target.hit) fetch(target.hit).catch(() => {});
+    } else {
+      showError('Stream not found');
+    }
+  }
 
-}else{
-showError("Stream not found");
-}
-})
-.catch(()=>{
-showError("Error loading data");
-});
-}else{
-showError("No ID provided");
-}
+  /* ---------- Home grid ---------- */
+  function showHome(items) {
+    document.getElementById('home').style.display = 'block';
+    const grid = document.getElementById('grid');
+    const countEl = document.getElementById('count');
+    const search = document.getElementById('search');
 
-function showError(msg){
-const h2=document.createElement('h2');
-h2.className='error-msg';
-h2.innerText=msg;
-document.body.appendChild(h2);
-iframe.style.display='none';
-const badge=document.querySelector('.telegram-btn');
-if(badge) badge.style.display='none';
-}
+    function thumbFor(item) {
+      if (item.thumbnail) return item.thumbnail;
+      const m = (item.iframeSrc || '').match(/youtube\.com\/embed\/([\w-]{6,})/);
+      return m ? 'https://img.youtube.com/vi/' + m[1] + '/hqdefault.jpg' : '';
+    }
 
+    function render(list) {
+      grid.innerHTML = '';
+      countEl.textContent = list.length + (list.length === 1 ? ' video' : ' videos');
+      if (!list.length) {
+        const e = document.createElement('div');
+        e.className = 'empty';
+        e.textContent = 'Nothing found';
+        grid.appendChild(e);
+        return;
+      }
+      list.forEach((item, idx) => {
+        const a = document.createElement('a');
+        a.className = 'card';
+        a.style.animationDelay = Math.min(idx * 50, 400) + 'ms';
+        a.href = '?id=' + encodeURIComponent(item.id);
+
+        const thumb = document.createElement('div');
+        thumb.className = 'thumb';
+        const src = thumbFor(item);
+        if (src) {
+          const img = document.createElement('img');
+          img.loading = 'lazy';
+          img.alt = '';
+          img.src = src;
+          img.onerror = () => img.remove();
+          thumb.appendChild(img);
+        }
+        const play = document.createElement('div');
+        play.className = 'play';
+        thumb.appendChild(play);
+
+        const info = document.createElement('div');
+        info.className = 'info';
+        const name = document.createElement('h3');
+        name.className = 'name';
+        name.textContent = item.name || item.id;
+        const meta = document.createElement('div');
+        meta.className = 'meta';
+        const type = document.createElement('span');
+        type.className = 'tag';
+        type.textContent = item.type || 'video';
+        const views = document.createElement('span');
+        views.className = 'views';
+        meta.append(type, views);
+        info.append(name, meta);
+
+        a.append(thumb, info);
+        grid.appendChild(a);
+
+        // Optional view count from the "get" URL (shown only if it returns a number)
+        if (item.get) {
+          fetch(item.get).then(r => r.json()).then(d => {
+            const n = d.count ?? d.hits ?? d.views ?? d.value;
+            if (typeof n === 'number') {
+              views.textContent = n.toLocaleString() + ' views';
+              views.style.display = 'inline';
+            }
+          }).catch(() => {});
+        }
+      });
+    }
+
+    render(items);
+    search.addEventListener('input', () => {
+      const q = search.value.trim().toLowerCase();
+      render(items.filter(i => ((i.name || '') + ' ' + i.id).toLowerCase().includes(q)));
+    });
+  }
+
+  /* ---------- Error ---------- */
+  function showError(msg) {
+    document.body.classList.add('player-mode');
+    document.getElementById('home').style.display = 'none';
+    document.getElementById('main-iframe').style.display = 'none';
+    const tg = document.querySelector('#player .telegram-btn');
+    if (tg) tg.style.display = 'none';
+    const hb = document.querySelector('#player .home-btn');
+    if (hb) hb.style.display = 'none';
+    const h2 = document.createElement('h2');
+    h2.className = 'error-msg';
+    h2.innerText = msg;
+    document.getElementById('player').appendChild(h2);
+  }
 });
 </script>
 </body>
