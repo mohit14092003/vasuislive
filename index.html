@@ -214,6 +214,11 @@ const DATA_URL = 'https://allrounder2-0.pages.dev/id.json';
 // Telegram popup on page load. Set to false to turn it off.
 const SHOW_TELEGRAM_PROMPT = true;
 const TELEGRAM_URL = 'https://t.me/+oOxyqM3RdkdlN2U1';
+
+// Default thumbnail, used when a video has no "thumbnail" line in id.json
+// (or its thumbnail fails to load). Paste an image link or a data: URI here,
+// just like a favicon. Leave '' to show the soft gradient instead.
+const DEFAULT_THUMBNAIL = 'https://yourdomain.com/default-thumb.jpg';
 /* ================================ */
 
 window.addEventListener('DOMContentLoaded', () => {
@@ -254,10 +259,10 @@ window.addEventListener('DOMContentLoaded', () => {
     const countEl = document.getElementById('count');
     const search = document.getElementById('search');
 
+    // Thumbnail: the video's own "thumbnail" line in id.json, else DEFAULT_THUMBNAIL
     function thumbFor(item) {
-      if (item.thumbnail) return item.thumbnail;
-      const m = (item.iframeSrc || '').match(/youtube\.com\/embed\/([\w-]{6,})/);
-      return m ? 'https://img.youtube.com/vi/' + m[1] + '/hqdefault.jpg' : '';
+      const own = item.thumbnail ? String(item.thumbnail).trim() : '';
+      return own || DEFAULT_THUMBNAIL;
     }
 
     function render(list) {
@@ -284,7 +289,15 @@ window.addEventListener('DOMContentLoaded', () => {
           img.loading = 'lazy';
           img.alt = '';
           img.src = src;
-          img.onerror = () => img.remove();
+          img.onerror = () => {
+            // own thumbnail broken -> try the default once, then fall back to gradient
+            if (DEFAULT_THUMBNAIL && img.src !== new URL(DEFAULT_THUMBNAIL, location.href).href) {
+              img.onerror = () => img.remove();
+              img.src = DEFAULT_THUMBNAIL;
+            } else {
+              img.remove();
+            }
+          };
           thumb.appendChild(img);
         }
         const play = document.createElement('div');
